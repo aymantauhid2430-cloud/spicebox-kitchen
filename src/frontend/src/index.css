@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces";
+    --font-body: "Plus Jakarta Sans";
+    --font-mono: "Geist Mono";
+    --radius: 1rem;
+
+    --background: 0.97 0.01 70;
+    --foreground: 0.18 0.03 30;
+    --card: 1.0 0.005 70;
+    --card-foreground: 0.18 0.03 30;
+    --popover: 1.0 0.005 70;
+    --popover-foreground: 0.18 0.03 30;
+
+    --primary: 0.56 0.22 35;
+    --primary-foreground: 0.98 0.005 35;
+
+    --secondary: 0.92 0.02 70;
+    --secondary-foreground: 0.3 0.03 30;
+    --muted: 0.92 0.02 70;
+    --muted-foreground: 0.5 0.02 30;
+
+    --accent: 0.54 0.2 25;
+    --accent-foreground: 0.98 0.005 25;
+
+    --destructive: 0.54 0.2 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.88 0.015 70;
+    --input: 0.88 0.015 70;
+    --ring: 0.56 0.22 35;
+
+    --chart-1: 0.56 0.22 35;
+    --chart-2: 0.54 0.2 25;
+    --chart-3: 0.65 0.19 50;
+    --chart-4: 0.72 0.15 80;
+    --chart-5: 0.5 0.18 30;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.56 0.22 35;
+    --sidebar-primary-foreground: 0.98 0.005 35;
+    --sidebar-accent: 0.92 0.02 70;
+    --sidebar-accent-foreground: 0.3 0.03 30;
+    --sidebar-border: 0.88 0.015 70;
+    --sidebar-ring: 0.56 0.22 35;
+  }
+
+  .dark {
+    --background: 0.14 0.015 35;
+    --foreground: 0.93 0.01 35;
+    --card: 0.18 0.02 35;
+    --card-foreground: 0.93 0.01 35;
+    --popover: 0.22 0.025 35;
+    --popover-foreground: 0.93 0.01 35;
+
+    --primary: 0.68 0.18 35;
+    --primary-foreground: 0.14 0.015 35;
+
+    --secondary: 0.22 0.02 35;
+    --secondary-foreground: 0.82 0.01 35;
+    --muted: 0.22 0.02 35;
+    --muted-foreground: 0.52 0.01 35;
+
+    --accent: 0.62 0.18 25;
+    --accent-foreground: 0.14 0.015 25;
+
+    --destructive: 0.62 0.18 25;
+    --destructive-foreground: 0.93 0.01 25;
+
+    --border: 0.28 0.02 35;
+    --input: 0.28 0.02 35;
+    --ring: 0.68 0.18 35;
+
+    --chart-1: 0.68 0.18 35;
+    --chart-2: 0.62 0.18 25;
+    --chart-3: 0.65 0.18 50;
+    --chart-4: 0.72 0.15 80;
+    --chart-5: 0.55 0.16 30;
+
+    --sidebar: 0.18 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.68 0.18 35;
+    --sidebar-primary-foreground: 0.14 0.015 35;
+    --sidebar-accent: 0.22 0.02 35;
+    --sidebar-accent-foreground: 0.82 0.01 35;
+    --sidebar-border: 0.28 0.02 35;
+    --sidebar-ring: 0.68 0.18 35;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .badge-bestseller {
+    @apply inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground;
+  }
+
+  .section-alt {
+    @apply bg-secondary;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--background)) 0%,
+      oklch(var(--secondary)) 100%
+    );
+  }
+
+  .food-card-hover {
+    @apply transition-smooth hover:shadow-lg hover:scale-105;
+  }
+}

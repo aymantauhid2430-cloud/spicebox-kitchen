@@ -1,0 +1,45 @@
+// Version: 1.0.0
+type Category__482017111 = {#Beverage; #Burger; #Pizza; #Roll};
+type MenuItem__877995127 =
+  {
+    category : Category__482017111;
+    description : Text;
+    id : Nat;
+    imageUrl : Text;
+    isBestseller : Bool;
+    name : Text;
+    price : Nat
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OrderItem__416041571 = {itemId : Nat; quantity : Nat};
+type OrderStatus__409844121 =
+  {#Delivered; #OutForDelivery; #Placed; #Preparing};
+type Order__741428601 =
+  {
+    address : Text;
+    createdAt : Int;
+    customerName : Text;
+    id : Nat;
+    items : [OrderItem__416041571];
+    paymentMethod : PaymentMethod__786770439;
+    phone : Text;
+    status : OrderStatus__409844121;
+    totalPrice : Nat
+  };
+type PaymentMethod__786770439 = {#CashOnDelivery};
+actor {
+  stable var _nextOrderId : {var value : Nat};
+  stable menuItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MenuItem__877995127]];
+      var elementIndex : Nat__490723111
+    };
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__741428601]];
+      var elementIndex : Nat__490723111
+    }
+};

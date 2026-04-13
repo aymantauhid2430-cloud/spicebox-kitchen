@@ -1,0 +1,22 @@
+{
+  "overview": "SpiceBox Kitchen is a modern, mobile-first cloud kitchen website with a full ordering experience — browse a categorized menu, add items to your cart, and place orders with cash on delivery.",
+  "features": [
+    "Hero section with bold CTA buttons",
+    "Categorized menu with 10+ food items and bestseller badges",
+    "Cart with add/remove and quantity controls",
+    "Checkout flow with name, address, phone, and cash-on-delivery",
+    "About, Testimonials, Location, and Contact sections",
+    "Sticky navigation bar and mobile-first responsive layout",
+    "Warm orange/red/yellow food-focused design"
+  ],
+  "category": "showcase",
+  "tags": [
+    "food",
+    "restaurant",
+    "cloud-kitchen",
+    "ordering",
+    "cart",
+    "mobile-first"
+  ],
+  "last_updated": "2026-04-13T08:14:20.556Z"
+}

@@ -1,0 +1,67 @@
+type PlaceOrderResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type PlaceOrderRequest = 
+ record {
+   address: text;
+   customerName: text;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   phone: text;
+ };
+type PaymentMethod = variant {CashOnDelivery;};
+type OrderStatus = 
+ variant {
+   Delivered;
+   OutForDelivery;
+   Placed;
+   Preparing;
+ };
+type OrderItem = 
+ record {
+   itemId: nat;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   address: text;
+   createdAt: int;
+   customerName: text;
+   id: nat;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   phone: text;
+   status: OrderStatus;
+   totalPrice: nat;
+ };
+type MenuItem = 
+ record {
+   category: Category;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   isBestseller: bool;
+   name: text;
+   price: nat;
+ };
+type CategoryGroup = 
+ record {
+   category: Category;
+   items: vec MenuItem;
+ };
+type Category = 
+ variant {
+   Beverage;
+   Burger;
+   Pizza;
+   Roll;
+ };
+service : {
+  getAllMenuItems: () -> (vec MenuItem) query;
+  getMenuByCategory: () -> (vec CategoryGroup) query;
+  getMenuItemsByCategory: (category: Category) -> (vec MenuItem) query;
+  getOrder: (id: nat) -> (opt Order) query;
+  placeOrder: (req: PlaceOrderRequest) -> (PlaceOrderResult);
+}
